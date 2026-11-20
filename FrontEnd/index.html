@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Asistencia de Usuarios</title>
+  <style>
+    table {
+      width: 90%;
+      margin: 2rem auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.75rem;
+      text-align: left;
+    }
+    th {
+      background-color: #004466;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">Listado de todas las Asistencias</h1>
+  <table id="tabla-asistencia">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Día Asistido</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+   
+    const url = `http://127.0.0.1:5000/api/v1/Asistencia/asistencia`;
+
+    /*
+    Esto es usado solo si usamos token.*/
+    const token = "TokenPrueba"; /*Toke que usé una la bd para hacer las pruebas*/
+
+    fetch(url, {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      }
+    })
+    fetch(url).then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return response.json();
+    })
+    
+    .then(data => {
+     //console.log("Libros cargados:", data);
+      const tbody = document.querySelector("#tabla-asistencia tbody");
+      tbody.innerHTML = ""; // limpia
+
+      data.forEach(asistencia => {
+        //console.log("en el for each")
+        //console.log("Libro:", libro);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${asistencia.nombre}</td>
+          <td>${asistencia.apellido}</td> 
+          <td>${asistencia.dia_asistido}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    })
+    .catch(err => {
+      console.error("Error al cargar las asistencias:", err);
+    });
+  </script>
+</body>
+</html>
